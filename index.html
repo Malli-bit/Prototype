@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2CHOICE — Forums & Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: {
+              900: '#0a0a0f',
+              800: '#0f0f17',
+              700: '#15151f',
+              600: '#1a1a26',
+              500: '#22222f',
+            },
+            accent: {
+              yellow: '#f5c518',
+              purple: '#a855f7',
+              cyan: '#22d3ee',
+              green: '#22c55e',
+              orange: '#f97316',
+              red: '#ef4444',
+            }
+          },
+          boxShadow: {
+            'glow-yellow': '0 0 20px rgba(245, 197, 24, 0.25)',
+            'glow-purple': '0 0 15px rgba(168, 85, 247, 0.3)',
+            'glow-cyan': '0 0 15px rgba(34, 211, 238, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    * {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    
+    body {
+      background: #0a0a0f;
+      color: #e5e7eb;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #15151f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f3f50;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5a5a70;
+    }
+    
+    /* Subtle grid background */
+    .bg-grid {
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    
+    /* Glow effects */
+    .status-online {
+      box-shadow: 0 0 8px #22c55e;
+    }
+    .status-warning {
+      box-shadow: 0 0 8px #eab308;
+    }
+    .status-offline {
+      box-shadow: 0 0 8px #ef4444;
+    }
+    
+    /* Card hover lift */
+    .card-hover {
+      transition: all 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 197, 24, 0.4);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4), 0 0 20px rgba(245, 197, 24, 0.1);
+    }
+    
+    /* Chat message animation */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-animate {
+      animation: slideIn 0.3s ease-out;
+    }
+    
+    /* Banner gradient animation */
+    .banner-bitcoin {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    
+    /* Tor button */
+    .btn-tor {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+    }
+    .btn-tor:hover {
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+    }
+    
+    /* Web button */
+    .btn-web {
+      background: #1e1e2e;
+      border: 1px solid #3f3f50;
+    }
+    .btn-web:hover {
+      background: #2a2a3a;
+      border-color: #5a5a70;
+    }
+    
+    /* Active nav underline */
+    .nav-active {
+      position: relative;
+    }
+    .nav-active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #f5c518;
+      border-radius: 1px;
+    }
+  </style>
+</head>
+<body class="bg-dark-900 min-h-screen bg-grid">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 border-b border-dark-500 bg-dark-900/95 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 h-14 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-yellow to-orange-500 flex items-center justify-center shadow-glow-yellow">
+          <svg class="w-5 h-5 text-dark-900" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight">
+          <span class="text-accent-yellow">2</span><span class="text-white">CHOICE</span>
+        </span>
+      </a>
+
+      <!-- Center Nav -->
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="#forums" class="nav-active px-3 py-1.5 text-sm font-medium text-accent-yellow flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          FORUMS
+        </a>
+        <a href="#services" class="px-3 py-1.5 text-sm font-medium text-gray-400 hover:text-white transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          SERVICES
+        </a>
+        <a href="#chat" class="px-3 py-1.5 text-sm font-medium text-gray-400 hover:text-white transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+          2CHAT
+        </a>
+        <a href="#" class="px-3 py-1.5 text-sm font-medium text-gray-400 hover:text-white transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          ESCROW
+        </a>
+        <a href="#" class="px-3 py-1.5 text-sm font-medium text-gray-400 hover:text-white transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          OUR LINKS
+        </a>
+      </nav>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <button class="p-2 text-gray-400 hover:text-white transition rounded-lg hover:bg-dark-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button class="px-4 py-1.5 text-sm font-medium text-gray-300 border border-dark-500 rounded-lg hover:bg-dark-600 hover:text-white transition">
+          SIGN IN
+        </button>
+        <button class="px-4 py-1.5 text-sm font-semibold text-dark-900 bg-accent-yellow rounded-lg hover:bg-yellow-400 transition shadow-glow-yellow">
+          REGISTER
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1440px] mx-auto px-4 py-6">
+    <div class="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-6">
+      
+      <!-- Left Column -->
+      <div class="space-y-6">
+        
+        <!-- FORUMS Section -->
+        <section id="forums" class="bg-dark-800 border border-dark-500 rounded-xl overflow-hidden">
+          <!-- Section Header -->
+          <div class="px-5 py-4 border-b border-dark-500 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-accent-yellow/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-accent-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              </div>
+              <div>
+                <h2 class="text-lg font-semibold text-white">FORUMS</h2>
+                <p class="text-xs text-gray-500">Trusted forums directory with live status</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="hidden sm:flex items-center gap-3 text-xs">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-accent-green status-online"></span> Online</span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500 status-warning"></span> Warning</span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-accent-red status-offline"></span> Offline</span>
+              </div>
+              <button class="text-xs font-medium text-accent-yellow hover:text-yellow-300 flex items-center gap-1 transition">
+                View All
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Forums List -->
+          <div class="divide-y divide-dark-500">
+            <!-- Forum Item Template -->
+            <div class="forum-item px-5 py-3.5 flex items-center gap-4 hover:bg-dark-700/50 transition group">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center font-bold text-dark-900 text-sm shadow-md flex-shrink-0">
+                WHH
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-semibold text-white truncate">WorldWideHacks</h3>
+                  <span class="w-2 h-2 rounded-full bg-accent-green status-online flex-shrink-0"></span>
+                  <span class="text-xs text-accent-green font-medium">Online</span>
+                </div>
+                <p class="text-xs text-gray-500 truncate">The biggest forum community</p>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <a href="#" class="btn-web px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 flex items-center gap-1.5 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                  Web
+                </a>
+                <a href="#" class="btn-tor px-3 py-1.5 rounded-md text-xs font-medium text-white flex items-center gap-1.5 transition shadow-glow-purple">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                  Tor
+                </a>
+                <button class="p-1.5 text-gray-500 hover:text-white transition opacity-0 group-hover:opacity-100">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="forum-item px-5 py-3.5 flex items-center gap-4 hover:bg-dark-700/50 transition group">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center font-bold text-white text-sm shadow-md flex-shrink-0">
+                C
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-semibold text-white truncate">Cracked.io</h3>
+                  <span class="w-2 h-2 rounded-full bg-accent-green status-online flex-shrink-0"></span>
+                  <span class="text-xs text-accent-green font-medium">Online</span>
+                </div>
+                <p class="text-xs text-gray-500 truncate">Premium forum for professionals</p>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <a href="#" class="btn-web px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 flex items-center gap-1.5 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                  Web
+                </a>
+                <a href="#" class="btn-tor px-3 py-1.5 rounded-md text-xs font-medium text-white flex items-center gap-1.5 transition shadow-glow-purple">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                  Tor
+                </a>
+                <button class="p-1.5 text-gray-500 hover:text-white transition opacity-0 group-hover:opacity-100">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="forum-item px-5 py-3.5 flex items-center gap-4 hover:bg-dark-700/50 transition group">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center font-bold text-white text-sm shadow-md flex-shrink-0">
+                BZ
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-semibold text-white truncate">BlackZone</h3>
+                  <span class="w-2 h-2 rounded-full bg-yellow-500 status-warning flex-shrink-0"></span>
+                  <span class="text-xs text-yellow-500 font-medium">Warning</span>
+                </div>
+                <p class="text-xs text-gray-500 truncate">Reliable forum and marketplace</p>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <a href="#" class="btn-web px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 flex items-center gap-1.5 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                  Web
+                </a>
+                <a href="#" class="btn-tor px-3 py-1.5 rounded-md text-xs font-medium text-white flex items-center gap-1.5 transition shadow-glow-purple">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                  Tor
+                </a>
+                <button class="p-1.5 text-gray-500 hover:text-white transition opacity-0 group-hover:opacity-100">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="forum-item px-5 py-3.5 flex items-center gap-4 hover:bg-dark-700/50 transition group">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center font-bold text-white text-sm shadow-md flex-shrink-0">
+                D
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-semibold text-white truncate">Dread</h3>
+                  <span class="w-2 h-2 rounded-full bg-accent-green status-online flex-shrink-0"></span>
+                  <span class="text-xs text-accent-green font-medium">Online</span>
+                </div>
+                <p class="text-xs text-gray-500 truncate">Anonymous forum network</p>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <a href="#" class="btn-web px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 flex items-center gap-1.5 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                  Web
+                </a>
+                <a href="#" class="btn-tor px-3 py-1.5 rounded-md text-xs font-medium text-white flex items-center gap-1.5 transition shadow-glow-purple">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                  Tor
+                </a>
+                <button class="p-1.5 text-gray-500 hover:text-white transition opacity-0 group-hover:opacity-100">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="forum-item px-5 py-3.5 flex items-center gap-4 hover:bg-dark-700/50 transition group">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center font-bold text-white text-sm shadow-md flex-shrink-0">
+                R
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-semibold text-white truncate">RAMP</h3>
+                  <span class="w-2 h-2 rounded-full bg-accent-red status-offline flex-shrink-0"></span>
+                  <span class="text-xs text-accent-red font-medium">Offline</span>
+                </div>
+                <p class="text-xs text-gray-500 truncate">Discussion and services</p>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <a href="#" class="btn-web px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 flex items-center gap-1.5 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                  Web
+                </a>
+                <a href="#" class="btn-tor px-3 py-1.5 rounded-md text-xs font-medium text-white flex items-center gap-1.5 transition shadow-glow-purple">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                  Tor
+                </a>
+                <button class="p-1.5 text-gray-500 hover:text-white transition opacity-0 group-hover:opacity-100">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SERVICES Section -->
+        <section id="services" class="bg-dark-800 border border-dark-500 rounded-xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-dark-500 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-accent-cyan/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              </div>
+              <div>
+                <h2 class="text-lg font-semibold text-white">SERVICES</h2>
+                <p class="text-xs text-gray-500">Verified and trusted services</p>
+              </div>
+            </div>
+            <button class="text-xs font-medium text-accent-yellow hover:text-yellow-300 flex items-center gap-1 transition">
+              View All Services
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Services Grid -->
+          <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Service Card -->
+            <a href="#" class="card-hover bg-dark-700 border border-dark-500 rounded-xl p-4 flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-semibold text-white text-sm">2CHECK</h3>
+                <p class="text-xs text-gray-500 mt-0.5">Card Checker</p>
+                <div class="flex items-center gap-1.5 mt-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-green status-online"></span>
+                  <span class="text-[10px] text-accent-green font-medium">Online</span>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent-yellow transition mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="#" class="card-hover bg-dark-700 border border-dark-500 rounded-xl p-4 flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-semibold text-white text-sm">GOLD CHECK</h3>
+                <p class="text-xs text-gray-500 mt-0.5">Premium Checker</p>
+                <div class="flex items-center gap-1.5 mt-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-green status-online"></span>
+                  <span class="text-[10px] text-accent-green font-medium">Online</span>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent-yellow transition mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="#" class="card-hover bg-dark-700 border border-dark-500 rounded-xl p-4 flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-semibold text-white text-sm">CheckChange</h3>
+                <p class="text-xs text-gray-500 mt-0.5">Exchange Service</p>
+                <div class="flex items-center gap-1.5 mt-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-green status-online"></span>
+                  <span class="text-[10px] text-accent-green font-medium">Online</span>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent-yellow transition mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="#" class="card-hover bg-dark-700 border border-dark-500 rounded-xl p-4 flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-semibold text-white text-sm">Swiss Check</h3>
+                <p class="text-xs text-gray-500 mt-0.5">New Checker</p>
+                <div class="flex items-center gap-1.5 mt-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-green status-online"></span>
+                  <span class="text-[10px] text-accent-green font-medium">Online</span>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent-yellow transition mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="#" class="card-hover bg-dark-700 border border-dark-500 rounded-xl p-4 flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-semibold text-white text-sm">PepeCard</h3>
+                <p class="text-xs text-gray-500 mt-0.5">Best Service</p>
+                <div class="flex items-center gap-1.5 mt-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-green status-online"></span>
+                  <span class="text-[10px] text-accent-green font-medium">Online</span>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent-yellow transition mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="#" class="card-hover bg-dark-700 border border-dark-500 rounded-xl p-4 flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-semibold text-white text-sm">Exchange</h3>
+                <p class="text-xs text-gray-500 mt-0.5">Crypto Exchange</p>
+                <div class="flex items-center gap-1.5 mt-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-green status-online"></span>
+                  <span class="text-[10px] text-accent-green font-medium">Online</span>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent-yellow transition mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="space-y-4">
+        
+        <!-- ONLINE CHAT -->
+        <section id="chat" class="bg-dark-800 border border-dark-500 rounded-xl overflow-hidden flex flex-col" style="height: 480px;">
+          <!-- Chat Header -->
+          <div class="px-4 py-3 border-b border-dark-500 flex items-center justify-between flex-shrink-0">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-accent-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              <h2 class="font-semibold text-white text-sm">ONLINE CHAT</h2>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-accent-green status-online"></span>
+              <span class="text-xs text-accent-green font-medium" id="online-count">482 online</span>
+            </div>
+          </div>
+
+          <!-- Messages -->
+          <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3">
+            <!-- Message 1 -->
+            <div class="msg-animate flex gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0 text-xs font-bold text-dark-900">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-accent-yellow">LunDick</span>
+                  <span class="text-[10px] text-gray-500">21:14</span>
+                </div>
+                <div class="mt-1 bg-dark-700 rounded-lg rounded-tl-none px-3 py-2 text-sm text-gray-200">
+                  Good evening everyone! 👋
+                </div>
+              </div>
+            </div>
+
+            <!-- Message 2 -->
+            <div class="msg-animate flex gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center flex-shrink-0 text-xs">
+                🤠
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-gray-300">GAVR</span>
+                  <span class="text-[10px] text-gray-500">21:15</span>
+                </div>
+                <div class="mt-1 bg-dark-700 rounded-lg rounded-tl-none px-3 py-2 text-sm text-gray-200">
+                  Any good services today?
+                </div>
+              </div>
+            </div>
+
+            <!-- Message 3 -->
+            <div class="msg-animate flex gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 text-xs font-bold text-white">
+                A
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-purple-400">Admin</span>
+                  <span class="text-[10px] text-gray-500">21:16</span>
+                </div>
+                <div class="mt-1 bg-dark-700 rounded-lg rounded-tl-none px-3 py-2 text-sm text-gray-200">
+                  Check our Services section for the latest updates.
+                </div>
+              </div>
+            </div>
+
+            <!-- Message 4 -->
+            <div class="msg-animate flex gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0 text-xs font-bold text-dark-900">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-accent-yellow">LunDick</span>
+                  <span class="text-[10px] text-gray-500">21:17</span>
+                </div>
+                <div class="mt-1 bg-dark-700 rounded-lg rounded-tl-none px-3 py-2 text-sm text-gray-200">
+                  2CHOICE — your best choice! 🔥
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Input -->
+          <div class="p-3 border-t border-dark-500 flex-shrink-0">
+            <div class="flex items-center gap-2">
+              <button class="p-2 text-gray-500 hover:text-gray-300 transition rounded-lg hover:bg-dark-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </button>
+              <button class="p-2 text-gray-500 hover:text-gray-300 transition rounded-lg hover:bg-dark-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </button>
+              <button class="p-2 text-gray-500 hover:text-gray-300 transition rounded-lg hover:bg-dark-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+              </button>
+              <input 
+                type="text" 
+                id="chat-input"
+                placeholder="Type a message..." 
+                class="flex-1 bg-dark-700 border border-dark-500 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-yellow/50 focus:ring-1 focus:ring-accent-yellow/30 transition"
+              />
+              <button id="send-btn" class="p-2.5 bg-accent-yellow text-dark-900 rounded-lg hover:bg-yellow-400 transition shadow-glow-yellow">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ad Banners -->
+        <div class="space-y-3">
+          <!-- Bitcoin Banner -->
+          <a href="#" class="block relative overflow-hidden rounded-xl p-4 banner-bitcoin group">
+            <div class="relative z-10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-black/20 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.546z"/><path fill="#f59e0b" d="M17.146 10.35c.234-1.56-.956-2.4-2.58-2.96l.527-2.115-1.287-.321-.513 2.057c-.338-.084-.686-.163-1.032-.241l.517-2.07-1.287-.322-.527 2.114c-.28-.064-.554-.127-.82-.194l.002-.007-1.776-.443-.342 1.374s.956.219.937.233c.522.13.616.475.6.749l-.6 2.41c.036.009.082.022.133.043l-.135-.034-.842 3.376c-.064.158-.225.395-.525.305.011.016-.937-.234-.937-.234l-.64 1.476 1.678.418c.312.078.618.16.92.236l-.534 2.143 1.286.321.527-2.116c.35.095.69.183 1.022.266l-.525 2.104 1.287.322.534-2.14c2.202.417 3.856.248 4.553-1.743.562-1.605-.028-2.532-1.18-3.136.84-.194 1.472-.746 1.64-1.886zm-2.93 4.11c-.4 1.605-3.1.737-3.975.52l.71-2.844c.875.218 3.68.65 3.265 2.324zm.4-4.136c-.363 1.456-2.605.716-3.332.535l.644-2.58c.727.181 3.068.52 2.688 2.045z"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-white text-sm tracking-wide">BITCOIN</div>
+                  <div class="text-[11px] text-white/80 font-medium">FAST & SECURE</div>
+                </div>
+              </div>
+              <svg class="w-5 h-5 text-white/70 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- Get Bonuses Banner -->
+          <a href="#" class="block relative overflow-hidden rounded-xl p-4 bg-gradient-to-r from-purple-600 via-pink-500 to-purple-600 group">
+            <div class="relative z-10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-white text-sm tracking-wide">GET BONUSES</div>
+                  <div class="text-[11px] text-white/80 font-medium">FOR NEW USERS</div>
+                </div>
+              </div>
+              <svg class="w-5 h-5 text-white/70 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- Trusted Services Banner -->
+          <a href="#" class="block relative overflow-hidden rounded-xl p-4 bg-gradient-to-r from-emerald-600 to-teal-500 group">
+            <div class="relative z-10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-white text-sm tracking-wide">TRUSTED SERVICES</div>
+                  <div class="text-[11px] text-white/80 font-medium">SAFE & RELIABLE</div>
+                </div>
+              </div>
+              <svg class="w-5 h-5 text-white/70 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-dark-500 mt-12 py-6">
+    <div class="max-w-[1440px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <div class="flex items-center gap-2">
+        <span class="text-accent-yellow font-semibold">2CHOICE</span>
+        <span>© 2026 — Prototype only. Not a real service.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:text-gray-300 transition">Terms</a>
+        <a href="#" class="hover:text-gray-300 transition">Privacy</a>
+        <a href="#" class="hover:text-gray-300 transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple chat mock
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+    const chatMessages = document.getElementById('chat-messages');
+    const onlineCount = document.getElementById('online-count');
+
+    function addMessage(username, text, isAdmin = false) {
+      const time = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      const colors = isAdmin 
+        ? 'from-purple-500 to-pink-500 text-white' 
+        : 'from-yellow-500 to-orange-500 text-dark-900';
+      
+      const msg = document.createElement('div');
+      msg.className = 'msg-animate flex gap-2.5';
+      msg.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br ${colors} flex items-center justify-center flex-shrink-0 text-xs font-bold">
+          ${isAdmin ? 'A' : username.charAt(0).toUpperCase()}
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold ${isAdmin ? 'text-purple-400' : 'text-accent-yellow'}">${username}</span>
+            <span class="text-[10px] text-gray-500">${time}</span>
+          </div>
+          <div class="mt-1 bg-dark-700 rounded-lg rounded-tl-none px-3 py-2 text-sm text-gray-200">
+            ${text}
+          </div>
+        </div>
+      `;
+      chatMessages.appendChild(msg);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      
+      addMessage('You', text);
+      chatInput.value = '';
+      
+      // Fake bot reply after short delay
+      setTimeout(() => {
+        const replies = [
+          'Welcome to 2CHOICE!',
+          'Check the Services section 🔥',
+          'Stay safe out there.',
+          'New updates coming soon.',
+          'Thanks for the message!'
+        ];
+        const reply = replies[Math.floor(Math.random() * replies.length)];
+        addMessage('Admin', reply, true);
+      }, 800 + Math.random() * 1200);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // Fake online count fluctuation
+    setInterval(() => {
+      const base = 480;
+      const variance = Math.floor(Math.random() * 20) - 8;
+      onlineCount.textContent = `${base + variance} online`;
+    }, 5000);
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
